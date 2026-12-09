@@ -4,25 +4,44 @@ public class Partida {
 
     // PALABRA QUE HAY QUE ADIVINAR
     private String palabraSecreta;
+    private boolean[] letrasAcertadas;
 
     // CONSTRUCTOR: RECIBE LA PALABRA SECRETA
     public Partida(String palabraSecreta) {
-        // GUARDA LA PALABRA EN EL ATRIBUTO
         this.palabraSecreta = palabraSecreta;
+        this.letrasAcertadas = new boolean[palabraSecreta.length()];
     }
 
-    // DEVUELVE LA PALABRA COMO GUIONES, UNO POR LETRA
+    // COMPRUEBA SI LA LETRA ESTÁ EN LA PALABRA
+    public boolean probarLetra(char letra) {
+        boolean acierto = false;
+        
+        // Convertimos a mayúscula por si el usuario escribe en minúscula
+        letra = Character.toUpperCase(letra);
+        
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            // SI LA LETRA EN i COINCIDE CON letra:
+            if (palabraSecreta.charAt(i) == letra) {
+                letrasAcertadas[i] = true; // MARCA letrasAcertadas[i] COMO true
+                acierto = true;            // Y PON acierto A true
+            }
+        }
+        return acierto;
+    }
+
+    // DEVUELVE LA PALABRA CON LAS LETRAS ADIVINADAS Y GUIONES EN EL RESTO
     public String mostrarPalabra() {
-        // 1. CREA UN String VACIO PARA IR CONSTRUYENDO EL RESULTADO
         String resultado = "";
         
-        // 2. RECORRE LA PALABRA CON UN for POR INDICE (length())
         for (int i = 0; i < palabraSecreta.length(); i++) {
-            // 3. POR CADA LETRA, AÑADE UN GUION Y UN ESPACIO
-            resultado += "_ ";
+            // SI letrasAcertadas[i] ES true, AÑADE LA LETRA Y UN ESPACIO
+            if (letrasAcertadas[i]) {
+                resultado += palabraSecreta.charAt(i) + " ";
+            } else {
+                // SI NO, AÑADE "_ "
+                resultado += "_ ";
+            }
         }
-        
-        // 4. DEVUELVE EL RESULTADO
         return resultado;
     }
 }
