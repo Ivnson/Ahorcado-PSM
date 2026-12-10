@@ -26,8 +26,8 @@ public class Main {
         Palabras gestorPalabras = new Palabras();
         Partida partida = new Partida(gestorPalabras.elegirPalabra());
 
-        // BUCLE: MIENTRAS LA PARTIDA NO SE HAYA PERDIDO
-        while (!partida.haPerdido()) {
+        // BUCLE: MIENTRAS NO SE HAYA PERDIDO NI GANADO
+        while (!partida.haPerdido() && !partida.haGanado()) {
             // MUESTRA LA PALABRA
             System.out.println("\nPalabra: " + partida.mostrarPalabra());
 
@@ -42,6 +42,13 @@ public class Main {
             if (!acierto) {
                 System.out.println("Fallaste: " + partida.mostrarFallos());
             }
+        }
+
+        // AL SALIR, INFORMA DEL RESULTADO
+        if (partida.haGanado()) {
+            System.out.println("\n¡Felicidades! Has ganado la partida: " + partida.mostrarPalabra());
+        } else {
+            System.out.println("\nGame over. Has perdido la partida.");
         }
 
         teclado.close();

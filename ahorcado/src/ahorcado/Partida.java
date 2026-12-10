@@ -16,7 +16,7 @@ public class Partida {
 	public Partida(String palabraSecreta) {
 		this.palabraSecreta = palabraSecreta;
 		this.letrasAcertadas = new boolean[palabraSecreta.length()];
-		this.intentosFallidos = 0 ; 
+		this.intentosFallidos = 0;
 	}
 
 	// COMPRUEBA SI LA LETRA ESTÁ EN LA PALABRA
@@ -33,25 +33,23 @@ public class Partida {
 				acierto = true; // Y PON acierto A true
 			}
 		}
-		
-		if (acierto == false)
-		{
-			intentosFallidos++ ; 
+
+		if (acierto == false) {
+			intentosFallidos++;
 		}
-		
+
 		return acierto;
 	}
-	
-	
-	// DEVUELVE EL TEXTO QUE CORRESPONDE AL NUMERO DE FALLOS
-    public String mostrarFallos() {
-        return estadosFallos[intentosFallidos];
-    }
 
-    // DEVUELVE true SI intentosFallidos HA LLEGADO A 6
-    public boolean haPerdido() {
-        return intentosFallidos >= 6;
-    }
+	// DEVUELVE EL TEXTO QUE CORRESPONDE AL NUMERO DE FALLOS
+	public String mostrarFallos() {
+		return estadosFallos[intentosFallidos];
+	}
+
+	// DEVUELVE true SI intentosFallidos HA LLEGADO A 6
+	public boolean haPerdido() {
+		return intentosFallidos >= 6;
+	}
 
 	// DEVUELVE LA PALABRA CON LAS LETRAS ADIVINADAS Y GUIONES EN EL RESTO
 	public String mostrarPalabra() {
@@ -67,5 +65,18 @@ public class Partida {
 			}
 		}
 		return resultado;
+	}
+
+	// DEVUELVE true SI TODAS LAS LETRAS ESTAN ACERTADAS
+	public boolean haGanado() {
+		// RECORRE letrasAcertadas CON UN for POR INDICE
+		for (int i = 0; i < letrasAcertadas.length; i++) {
+			// SI ENCUENTRAS UNA POSICION A false, DEVUELVE false
+			if (!letrasAcertadas[i]) {
+				return false;
+			}
+		}
+		// SI TERMINA EL BUCLE SIN ENCONTRARLA, DEVUELVE true
+		return true;
 	}
 }
