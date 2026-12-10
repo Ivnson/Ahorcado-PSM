@@ -23,37 +23,27 @@ public class Main {
 		//System.out.println(partida.mostrarPalabra());
 		
 		Scanner teclado = new Scanner(System.in);
-        
-        // Preparamos la palabra y la partida
         Palabras gestorPalabras = new Palabras();
-        String palabraSecreta = gestorPalabras.elegirPalabra();
-        Partida partida = new Partida(palabraSecreta);
-        
-        // BUCLE: POR AHORA, REPITE UN NUMERO FIJO DE VECES PARA PROBAR (ej. 10 intentos)
-        for (int i = 0; i < 10; i++) {
-            // 1. MUESTRA LA PALABRA
+        Partida partida = new Partida(gestorPalabras.elegirPalabra());
+
+        // BUCLE: MIENTRAS LA PARTIDA NO SE HAYA PERDIDO
+        while (!partida.haPerdido()) {
+            // MUESTRA LA PALABRA
             System.out.println("\nPalabra: " + partida.mostrarPalabra());
-            
-            // 2. PIDE UNA LETRA Y LEELA CON teclado.nextLine()
+
+            // PIDE UNA LETRA CON teclado.next() Y COGE charAt(0)
             System.out.print("Introduce una letra: ");
-            String entrada = teclado.nextLine();
-            
-            // Comprobamos que no haya pulsado Enter vacío para evitar errores
-            if (entrada.length() > 0) {
-                char letra = entrada.charAt(0);
-                
-                // 3. LLAMA A partida.probarLetra(...) CON LA PRIMERA LETRA
-                boolean acierto = partida.probarLetra(letra);
-                
-                if (acierto) {
-                    System.out.println("¡Bien! La letra está en la palabra.");
-                } else {
-                    System.out.println("Fallaste, esa letra no está.");
-                }
+            char letra = teclado.next().charAt(0);
+
+            // LLAMA A partida.probarLetra(...)
+            boolean acierto = partida.probarLetra(letra);
+
+            // SI HA FALLADO, MUESTRA partida.mostrarFallos()
+            if (!acierto) {
+                System.out.println("Fallaste: " + partida.mostrarFallos());
             }
         }
-        
-        System.out.println("\nFin de la prueba. La palabra era: " + palabraSecreta);
+
         teclado.close();
 		
 	}
