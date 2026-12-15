@@ -25,8 +25,12 @@ public class Main {
 		Scanner teclado = new Scanner(System.in);
 		Palabras gestorPalabras = new Palabras();
 
+		// PUNTOS DE CADA JUGADOR
+		int puntosJugador1 = 0;
+		int puntosJugador2 = 0;
+
 		// SE JUEGAN 5 RONDAS Y LOS ROLES SE ALTERNAN EN CADA UNA
-		for (int ronda = 1; ronda <= 5; ronda++) {
+		for (int ronda = 1; ronda <= 5 && puntosJugador1 < 3 && puntosJugador2 < 3; ronda++) {
 			// EN LAS RONDAS IMPARES PROPONE EL JUGADOR 1; EN LAS PARES, EL 2
 			int proponente = 2;
 			int adivinador = 1;
@@ -82,7 +86,27 @@ public class Main {
 			} else {
 				System.out.println("\nGame over. Has perdido la partida.");
 			}
+
+			// SI SE ADIVINA, PUNTO PARA EL ADIVINADOR; SI NO, PARA EL PROPONENTE
+			int ganadorRonda = proponente;
+			if (partida.haGanado()) {
+				ganadorRonda = adivinador;
+			}
+			if (ganadorRonda == 1) {
+				puntosJugador1++;
+			} else {
+				puntosJugador2++;
+			}
+			System.out.println("Punto para el Jugador " + ganadorRonda + ".");
+			System.out.println("Marcador: Jugador 1 = " + puntosJugador1 + " | Jugador 2 = " + puntosJugador2);
 		}
+
+		// ANUNCIA AL GANADOR DE LA PARTIDA
+		int ganador = 2;
+		if (puntosJugador1 > puntosJugador2) {
+			ganador = 1;
+		}
+		System.out.println("\nGanador de la partida: Jugador " + ganador);
 
 		teclado.close();
 	}
