@@ -12,11 +12,19 @@ public class Partida {
 	// TEXTO DE CADA ESTADO, DE 0 A 6 FALLOS
 	private String[] estadosFallos = { "", "ga", "game", "game o", "game ov", "game ove", "game over" };
 
+	// LETRAS QUE YA SE HAN PROBADO (EN MAYÚSCULA)
+	private String letrasProbadas = "";
+
 	// CONSTRUCTOR: RECIBE LA PALABRA SECRETA
 	public Partida(String palabraSecreta) {
 		this.palabraSecreta = palabraSecreta;
 		this.letrasAcertadas = new boolean[palabraSecreta.length()];
 		this.intentosFallidos = 0;
+	}
+
+	// DEVUELVE true SI LA LETRA YA SE HABÍA PROBADO
+	public boolean yaProbada(char letra) {
+		return letrasProbadas.indexOf(Character.toUpperCase(letra)) >= 0;
 	}
 
 	// COMPRUEBA SI LA LETRA ESTÁ EN LA PALABRA
@@ -25,6 +33,9 @@ public class Partida {
 
 		// Convertimos a mayúscula por si el usuario escribe en minúscula
 		letra = Character.toUpperCase(letra);
+
+		// GUARDA LA LETRA COMO PROBADA
+		letrasProbadas += letra;
 
 		for (int i = 0; i < palabraSecreta.length(); i++) {
 			// SI LA LETRA EN i COINCIDE CON letra:
