@@ -14,44 +14,49 @@ public class Main {
 		// 3. MUESTRALO POR PANTALLA (SOLO PARA PROBAR)
 		// System.out.println("La palabra elegida es: " + palabraSecreta);
 
-		//Palabras gestorPalabras = new Palabras();
-		
-		//String palabraSecreta = gestorPalabras.elegirPalabra();
-		
-		//Partida partida = new Partida(palabraSecreta);
-		
-		//System.out.println(partida.mostrarPalabra());
-		
+		// Palabras gestorPalabras = new Palabras();
+
+		// String palabraSecreta = gestorPalabras.elegirPalabra();
+
+		// Partida partida = new Partida(palabraSecreta);
+
+		// System.out.println(partida.mostrarPalabra());
+
 		Scanner teclado = new Scanner(System.in);
-        Palabras gestorPalabras = new Palabras();
-        Partida partida = new Partida(gestorPalabras.elegirPalabra());
+		Palabras gestorPalabras = new Palabras();
+		Partida partida = new Partida(gestorPalabras.elegirPalabra());
 
-        // BUCLE: MIENTRAS NO SE HAYA PERDIDO NI GANADO
-        while (!partida.haPerdido() && !partida.haGanado()) {
-            // MUESTRA LA PALABRA
-            System.out.println("\nPalabra: " + partida.mostrarPalabra());
+		// BUCLE: MIENTRAS NO SE HAYA PERDIDO NI GANADO
+		while (!partida.haPerdido() && !partida.haGanado()) {
+			// MUESTRA LA PALABRA
+			System.out.println("\nPalabra: " + partida.mostrarPalabra());
 
-            // PIDE UNA LETRA CON teclado.next() Y COGE charAt(0)
-            System.out.print("Introduce una letra: ");
-            char letra = teclado.next().charAt(0);
+			// PIDE UNA LETRA CON teclado.next() Y COGE charAt(0)
+			System.out.print("Introduce una letra: ");
+			char letra = teclado.next().charAt(0);
 
-            // LLAMA A partida.probarLetra(...)
-            boolean acierto = partida.probarLetra(letra);
+			// SI LA LETRA YA SE PROBÓ, AVISA Y NO CUENTA INTENTO
+			if (partida.yaProbada(letra)) {
+				System.out.println("Ya habías probado esa letra.");
+				continue;
+			}
 
-            // SI HA FALLADO, MUESTRA partida.mostrarFallos()
-            if (!acierto) {
-                System.out.println("Fallaste: " + partida.mostrarFallos());
-            }
-        }
+			// LLAMA A partida.probarLetra(...)
+			boolean acierto = partida.probarLetra(letra);
 
-        // AL SALIR, INFORMA DEL RESULTADO
-        if (partida.haGanado()) {
-            System.out.println("\n¡Felicidades! Has ganado la partida: " + partida.mostrarPalabra());
-        } else {
-            System.out.println("\nGame over. Has perdido la partida.");
-        }
+			// SI HA FALLADO, MUESTRA partida.mostrarFallos()
+			if (!acierto) {
+				System.out.println("Fallaste: " + partida.mostrarFallos());
+			}
+		}
 
-        teclado.close();
-		
+		// AL SALIR, INFORMA DEL RESULTADO
+		if (partida.haGanado()) {
+			System.out.println("\n¡Felicidades! Has ganado la partida: " + partida.mostrarPalabra());
+		} else {
+			System.out.println("\nGame over. Has perdido la partida.");
+		}
+
+		teclado.close();
 	}
 }
